@@ -1508,7 +1508,7 @@ searchbar > revealer > box {
 /**
  * Header bars
  */
-widget#GTKNoCSDHeaderBox .titlebar {
+#GTKNoCSDHeaderBox .titlebar {
   background-color: transparent;
 }
 
@@ -5334,19 +5334,24 @@ window.background.chromium {
   background-color: @background_no_alpha;
 }
 
-window.background.chromium entry {
-  border: 1px solid alpha(@on_surface, 0.26);
-  background-color: alpha(@on_surface, 0.08);
-}
-
+window.background.chromium entry,
 window.background.chromium > button {
-  border: none;
-  background-color: @primary_container;
+  border: 1px solid alpha(@on_surface, 0.26);
 }
 
 window.background.chromium > button {
   color: @on_surface;
 }
+
+window.background.chromium > button.toggle {
+  background-color: transparent;
+}
+
+window.background.chromium > button.toggle:checked {
+  background-color: @primary;
+  color: @on_primary;
+}
+
 
 window.background.chromium > button:disabled {
   color: alpha(@on_surface, 0.26);
@@ -5367,7 +5372,7 @@ window.background.chromium textview.view {
 
 window.background.chromium treeview.view.cell:selected:focus {
   background-color: @primary;
-  color: @on_surface;
+  color: @on_primary;
 }
 
 window.background.chromium treeview.view button {
@@ -5377,7 +5382,6 @@ window.background.chromium treeview.view button {
 
 tooltip.background.chromium {
   background-color: @background_no_alpha;
-  color: @on_surface;
 }
 
 /**
@@ -7156,7 +7160,7 @@ text color for entries, views and content in general */
 @define-color theme_text_color alpha(@on_surface, 0.87);
 /*
 widget base background color */
-@define-color theme_bg_color #121212;
+@define-color theme_bg_color transparent;
 /*
 text widgets and the like base background color */
 @define-color theme_base_color @surface_container;
@@ -7169,7 +7173,7 @@ text/foreground color of selections */
 @define-color theme_selected_fg_color #000;
 /*
 base background color of insensitive widgets */
-@define-color insensitive_bg_color #121212;
+@define-color insensitive_bg_color transparent;
 /*
 text foreground color of insensitive widgets */
 @define-color insensitive_fg_color alpha(@on_surface, 0.38);
@@ -7184,7 +7188,7 @@ text color for entries, views and content in general on backdrop windows */
 @define-color theme_unfocused_text_color alpha(@on_surface, 0.87);
 /*
 widget base background color on backdrop windows */
-@define-color theme_unfocused_bg_color #121212;
+@define-color theme_unfocused_bg_color transparent;
 /*
 text widgets and the like base background color on backdrop windows */
 @define-color theme_unfocused_base_color @surface_container;
@@ -7219,8 +7223,8 @@ read if you used those and something break with a version upgrade you're on your
 @define-color xfwm4_title #e3e3e3;
 @define-color xfwm4_unfocused_title #a5a5a5;
 /* content view background such as thumbnails view in Photos or Boxes */
-@define-color content_view_bg #121212;
+@define-color content_view_bg transparent;
 /* Very contrasty background for text views (@theme_text_color foreground) */
-@define-color text_view_bg #121212;
+@define-color text_view_bg transparent;
 /* placeholder for entries */
 @define-color placeholder_text_color @on_surface_variant;
