@@ -1476,7 +1476,7 @@ frame.documents-dropdown, .app-notification, toolbar.osd {
   padding: 4px;
   border-radius: 4px;
   box-shadow: 0 2px 2.4px -1px alpha(@color0, 0.2), 0 4px 3px 0 alpha(@color0, 0.14), 0 1px 6px 0 alpha(@color0, 0.12), inset 0 1px alpha(@on_surface, 0.05);
-  background-color: @surface;
+  background-color: alpha(@on_surface, 0.04);
 }
 
 frame.documents-dropdown:backdrop, .app-notification:backdrop, toolbar.osd:backdrop {
