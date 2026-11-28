@@ -5352,7 +5352,6 @@ window.background.chromium > button.toggle:checked {
   color: @on_primary;
 }
 
-
 window.background.chromium > button:disabled {
   color: alpha(@on_surface, 0.26);
 }
@@ -5370,6 +5369,11 @@ window.background.chromium textview.view {
   background-color: transparent;
 }
 
+window.background.chromium textview.view selection {
+  background-color: @primary;
+  color: @on_primary;
+}
+
 window.background.chromium treeview.view.cell:selected:focus {
   background-color: @primary;
   color: @on_primary;
@@ -5380,6 +5384,16 @@ window.background.chromium treeview.view button {
   background-color: @background_no_alpha;
 }
 
+.chromium combobox cellview {
+  background-color: @background_no_alpha;
+  color: @on_primary;
+}
+
+.chromium combobox:hover cellview {
+  background-color: @primary;
+  color: @on_primary;
+}
+
 tooltip.background.chromium {
   background-color: @background_no_alpha;
 }
@@ -5388,8 +5402,8 @@ tooltip.background.chromium {
  * Firefox
  */
 
-#MozillaGtkWidget #GTKNoCSDHeaderBox .titlebar {
-  background-color: @background;
+#MozillaGtkWidget textview {
+  background-color: @surface;
 }
 
 /**
