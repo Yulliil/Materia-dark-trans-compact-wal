@@ -3858,8 +3858,8 @@ tooltip {
 }
 
 tooltip.background {
-  background-color: rgba(97, 97, 97, 0.9);
-  color: #fff;
+  background-color: alpha(@surface_container, 0.9);
+  color: @on_surface;
 }
 
 tooltip decoration {
@@ -5384,6 +5384,18 @@ window.background.chromium treeview.view button {
   background-color: @background_no_alpha;
 }
 
+window.background.chromium scrollbar trough {
+  background-color: @background_no_alpha;
+}
+
+window.background.chromium scrollbar slider {
+  background-color: alpha(@on_surface, 0.38);
+}
+
+window.background.chromium scrollbar slider:hover {
+  background-color: alpha(@on_surface, 0.48);
+}
+
 .chromium combobox cellview {
   background-color: @background_no_alpha;
   color: @on_primary;
@@ -5395,7 +5407,8 @@ window.background.chromium treeview.view button {
 }
 
 tooltip.background.chromium {
-  background-color: @background_no_alpha;
+  background-color: @surface_container;
+  color: @on_surface;
 }
 
 /**
@@ -7177,7 +7190,7 @@ widget base background color */
 @define-color theme_bg_color transparent;
 /*
 text widgets and the like base background color */
-@define-color theme_base_color @surface_container;
+@define-color theme_base_color transparent;
 /*
 base background color of selections */
 /* @define-color theme_selected_bg_color @primary; */
