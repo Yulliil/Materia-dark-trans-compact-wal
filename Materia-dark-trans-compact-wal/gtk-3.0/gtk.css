@@ -2495,7 +2495,7 @@ scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider {
   min-width: 4px;
   min-height: 4px;
   margin: 3px;
-  border: 1px solid rgba(30, 30, 30, 0.3);
+  border: 1px solid transparent;
 }
 
 scrollbar.overlay-indicator:not(.dragging):not(.hovering) button {
@@ -7187,17 +7187,17 @@ text color for entries, views and content in general */
 @define-color theme_text_color alpha(@on_surface, 0.87);
 /*
 widget base background color */
-@define-color theme_bg_color transparent;
+@define-color theme_bg_color @surface_container;
 /*
 text widgets and the like base background color */
-@define-color theme_base_color transparent;
+@define-color theme_base_color @surface_container;
 /*
 base background color of selections */
 /* @define-color theme_selected_bg_color @primary; */
 @define-color theme_selected_bg_color alpha(@primary, 0.4);
 /*
 text/foreground color of selections */
-@define-color theme_selected_fg_color #000;
+@define-color theme_selected_fg_color @on_primary;
 /*
 base background color of insensitive widgets */
 @define-color insensitive_bg_color transparent;
@@ -7224,7 +7224,7 @@ base background color of selections on backdrop windows */
 @define-color theme_unfocused_selected_bg_color alpha(@primary, 0.3);
 /*
 text/foreground color of selections on backdrop windows */
-@define-color theme_unfocused_selected_fg_color #000;
+@define-color theme_unfocused_selected_fg_color @on_primary;
 /*
 insensitive color on backdrop windows */
 @define-color unfocused_insensitive_color alpha(@on_surface, 0.38);
